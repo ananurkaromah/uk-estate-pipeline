@@ -3,19 +3,20 @@ Built on HM Land Registry Price Paid Data, geographically enriched with ONS and 
 
 > The Metabase dashboards are live. Screenshots in this repo are dated snapshots, kept so you can see how the data changes month to month.
 
-## Key findings (snapshot 2026-11-04)
-**Data scale and quality:** The Gold layer holds 5,271,935 transactions (dated up to September 2026), 94,134 more than the previous snapshot, with a geographic match rate of 100% (rounded to one decimal). The national median sale price for standard (Category A), non-outlier transactions is £288,000. A total of 5,979 entries priced above £10M (about 0.11% of rows) are flagged as potential data-entry errors or bulk sales, preserved for audit traceability, and excluded from price charts.
+## Key findings (snapshot 2026-12-07)
+**Data scale and quality:** The Gold layer holds 5,363,676 transactions (dated up to October 2026), 91,741 more than the previous snapshot, with a geographic match rate of 100% (rounded to one decimal). The national median sale price for standard (Category A), non-outlier transactions is £288,950. A total of 6,076 entries priced above £10M (about 0.11% of rows) are flagged as potential data-entry errors or bulk sales, preserved for audit traceability, and excluded from price charts.
 
-**Regional price differences:** London is far above every other region (monthly average typically £650K-£750K), followed by the South East (around £450K), while the North East is lowest (around £200K). London also has the most flat-heavy mix, with about 53% of its standard transactions being flats, whereas detached homes are most prominent in the East Midlands (roughly 39% of its standard transactions). Pooled across 2021-2025 (so not current price levels), the median detached home in London is about £900K, against roughly £590K in the South East and about £290K in the North East, and flats are the lowest-priced type in most regions (about £450K in London). The South East (about 137K) and the North West (about 105K) recorded the most standard transactions in 2025; these are raw counts, not adjusted for housing stock or population, so they say little about relative market strength. Average prices moved modestly over 2021-2025 in most regions, with a simultaneous dip across regions in mid-2021 and a sharp one-month swing in London in spring 2025; the causes were not investigated.
+**Regional price differences:** London is far above every other region (monthly average typically £650K-£750K), followed by the South East (around £450K), while the North East is lowest (around £200K). London also has the most flat-heavy mix, with about 53% of its standard transactions being flats, whereas detached homes are most prominent in the East Midlands (roughly 39% of its standard transactions). Pooled across 2021-2025 (so not current price levels), the median detached home in London is about £900K, against roughly £590K in the South East and about £290K in the North East, and flats are the lowest-priced type in most regions (about £450K in London). The South East (about 137K) and the North West (about 106K) recorded the most standard transactions in 2025; these are raw counts, not adjusted for housing stock or population, so they say little about relative market strength. Average prices moved modestly over 2021-2025 in most regions, with a simultaneous dip across regions in mid-2021 and a sharp one-month swing in London in spring 2025; the causes were not investigated.
 
-**Growth districts:** Ranked by compound annual growth rate (CAGR) in average price within the full calendar years 2021-2025, W1W (Central London) leads at about 16% per year, followed by EX35 at about 16% and W1U (Central London) at roughly 14.5%, while the remaining seven districts in the top ten fall between roughly 8.5% and 10.5%. Each district-year in the ranking has at least 30 Category A sales, but a few high-value sales or a shift in property mix can still move the ranking, especially in smaller districts. Regional year-over-year changes in average price for 2022-2025 stay roughly between -1.5% and +7%, so district CAGRs of roughly 9-16% per year are several times higher than the regional movements and likely reflect mix shifts and individual high-value sales rather than typical market growth. The ranking measures historical appreciation within the loaded data window, not a market forecast.
+**Growth districts:** Ranked by compound annual growth rate (CAGR) in average price within the full calendar years 2021-2025, W1W (Central London) leads at about 16% per year, followed by EX35 at about 16% and W1U (Central London) at roughly 14.7%, while the remaining seven districts in the top ten fall between roughly 8.7% and 10.8%. Each district-year in the ranking has at least 30 Category A sales, but a few high-value sales or a shift in property mix can still move the ranking, especially in smaller districts. Regional year-over-year changes in average price for 2022-2025 stay roughly between -1.5% and +7%, so district CAGRs of roughly 9-16% per year are several times higher than the regional movements and likely reflect mix shifts and individual high-value sales rather than typical market growth. The ranking measures historical appreciation within the loaded data window, not a market forecast.
 
-Full findings and screenshots for this snapshot: [2026-11-04](doc/snapshots/2026-11-04/findings.md).
+Full findings and screenshots for this snapshot: [2026-12-07](doc/snapshots/2026-12-07/findings.md).
 
 ## Snapshot history
 
 | Snapshot | Data through | Gold transactions | Median price (Cat A, non-outlier) | Geo match | Notes |
 |---|---|---|---|---|---|
+| [2026-12-07](doc/snapshots/2026-12-07/findings.md) | 2026-10-30 | 5,363,676 | £288,950 | 100% | Monthly update; no method changes |
 | [2026-11-04](doc/snapshots/2026-11-04/findings.md) | 2026-09-30 | 5,271,935 | £288,000 | 100% | After stale-row fix; first monthly UPSERT after the backfill |
 | [2026-10-18](doc/snapshots/2026-10-18/findings.md) | 2026-08-28 | 5,177,801 | £287,500 | 100% | After 2021-2025 backfill; before stale-row fix |
 | [2026-10-08](doc/snapshots/2026-10-08/findings.md) | 2026-08-28 | 89,133 | £300,000 | 99.9% | Pre-backfill; not comparable to later rows |
@@ -39,7 +40,7 @@ Full findings and screenshots for this snapshot: [2026-11-04](doc/snapshots/2026
 | Analysis window | 2021-2025 for sections 2 and 3 (volume chart: 2025). Overview cards (section 1) cover all loaded data, including partial 2026 |
 
 ## 1. Overview and Data Quality
-![Overview and Data Quality](doc/snapshots/2026-11-04/01-overview-data-quality.png)
+![Overview and Data Quality](doc/snapshots/2026-12-07/01-overview-data-quality.png)
 
 ### 1.1. Total Transactions
 Number of transactions currently loaded in the gold layer.
@@ -84,7 +85,7 @@ FROM gold.fct_property_prices;
 ### 2.1. Monthly Average Property Price Trends by Region
 Monthly average sale price by region (Category A, outliers excluded). The two most recent months are omitted because of late registrations, and region-months with fewer than 30 transactions are hidden. Data covers 2021-2025 only (2026 is incomplete).
 
-![Monthly Average Property Price Trends by Region](doc/snapshots/2026-11-04/02-monthly-price-trend.png)
+![Monthly Average Property Price Trends by Region](doc/snapshots/2026-12-07/02-monthly-price-trend.png)
 
 ```sql
 WITH monthly AS (
@@ -113,7 +114,7 @@ ORDER BY transaction_month, region
 ### 2.2. Year-over-year (yoy) Price Growth
 Year-over-year change in average sale price by region (Category A, outliers excluded). A value is shown only when both the year and the immediately preceding year have at least 1,000 transactions for that region. Covers full calendar years 2022-2025; this is not a mix-adjusted price index.
 
-![Year-over-year (yoy) Price Growth](doc/snapshots/2026-11-04/03-yoy-price-growth.png)
+![Year-over-year (yoy) Price Growth](doc/snapshots/2026-12-07/03-yoy-price-growth.png)
 
 ```sql
 WITH yearly AS (
@@ -150,7 +151,7 @@ ORDER BY region, yr
 ### 2.3. Top 10 Districts by Annual Price Growth (CAGR)
 Postcode districts ranked by compound annual growth rate (CAGR) in average sale price between their first and last year with at least 30 standard (Category A, non-outlier) transactions, at least two years apart. Covers full calendar years 2021-2025. Historical appreciation, not a forecast; a few high-value sales can move averages sharply in small districts.
 
-![Top 10 Districts by Annual Price Growth (CAGR)](doc/snapshots/2026-11-04/04-top-10-districts-cagr.png)
+![Top 10 Districts by Annual Price Growth (CAGR)](doc/snapshots/2026-12-07/04-top-10-districts-cagr.png)
 
 ```sql
 WITH district_year AS (
@@ -199,7 +200,7 @@ LIMIT 10
 ### 3.1 Median Price by Property Type per Region
 Median sale price by property type within each region (Category A, non-outlier), pooled across 2021-2025 and shown only for groups with at least 10 transactions (N ≥ 10). Because years are pooled, values are not current price levels.
 
-![Median Price by Property Type per Region](doc/snapshots/2026-11-04/05-median-price-by-property-type.png)
+![Median Price by Property Type per Region](doc/snapshots/2026-12-07/05-median-price-by-property-type.png)
 
 ```sql
 SELECT
@@ -229,7 +230,7 @@ ORDER BY region, 2
 ### 3.2 Transaction Volume by Region (2025)
 Number of standard (Category A, non-outlier) transactions per region in calendar year 2025. This measures activity within the loaded records, not total market volume or liquidity: counts scale with region size and are not adjusted for housing stock.
 
-![Transaction Volume by Region (2025)](doc/snapshots/2026-11-04/06-transaction-volume.png)
+![Transaction Volume by Region (2025)](doc/snapshots/2026-12-07/06-transaction-volume.png)
 
 ```sql
 SELECT
@@ -249,7 +250,7 @@ ORDER BY txn_count DESC
 ### 3.3 Property Type Mix per Region (%)
 Share of standard (Category A, non-outlier) transactions by property type within each region, 2021-2025, showing structural differences such as flat-heavy versus detached-heavy markets.
 
-![Property Type Mix per Region (%)](doc/snapshots/2026-11-04/07-property-type-mix.png)
+![Property Type Mix per Region (%)](doc/snapshots/2026-12-07/07-property-type-mix.png)
 
 ```sql
 WITH counts AS (
