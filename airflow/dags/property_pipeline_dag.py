@@ -24,7 +24,7 @@ from airflow import DAG
 DBT_DIR = "/opt/airflow/dbt"
 
 default_args = {
-    "owner": "data-eng", 
+    "owner": "data-eng",
     "retries": 2,
     "on_failure_callback": notify_failure,  # send alerts to Discord
 }
@@ -33,7 +33,7 @@ with DAG(
     dag_id="uk_property_pipeline",
     description="Ingest UK property data, transform with dbt, serve via Metabase",
     default_args=default_args,
-    schedule_interval="@monthly", 
+    schedule_interval="@monthly",
     start_date=datetime(2024, 1, 1),
     catchup=False,
     tags=["property", "portfolio"],
@@ -58,7 +58,10 @@ with DAG(
     )
     dbt_run = BashOperator(
         task_id="dbt_run",
-        bash_command=f"cd {DBT_DIR} && dbt run --profiles-dir {DBT_DIR} --target-path /tmp/dbt_target --log-path /tmp/dbt_logs",
+        bash_command=(
+            f"cd {DBT_DIR} && dbt run --profiles-dir {DBT_DIR} "
+            "--target-path /tmp/dbt_target --log-path /tmp/dbt_logs"
+        ),
     )
 
     # --- Data quality checks: run after dbt_run, so gold has already been
@@ -66,8 +69,10 @@ with DAG(
     # sends an alert, but it does not roll back or hide the new data. ---
     dbt_test = BashOperator(
         task_id="dbt_test",
-        bash_command=f"cd {DBT_DIR} && dbt test --profiles-dir {DBT_DIR} --target-path /tmp/dbt_target --log-path /tmp/dbt_logs",
+        bash_command=(
+            f"cd {DBT_DIR} && dbt test --profiles-dir {DBT_DIR} "
+            "--target-path /tmp/dbt_target --log-path /tmp/dbt_logs"
+        ),
     )
 
     [ingest_land_registry, ingest_ons_postcode] >> enrich_postcodes >> dbt_run >> dbt_test
-    

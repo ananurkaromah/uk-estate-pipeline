@@ -112,8 +112,12 @@ def backfill_file(engine, name: str) -> None:
                 chunk = normalize_chunk(chunk, url)
                 inserted_total += insert_chunk(engine, chunk)
                 read_total += len(chunk)
-                logger.info("%s: %d rows read, %d inserted so far", name, read_total, inserted_total)
-
+                logger.info(
+                    "%s: %d rows read, %d inserted so far",
+                    name,
+                    read_total,
+                    inserted_total,
+                )
     logger.info(
         "%s finished in %.0fs: %d rows read, %d new, %d already present or skipped",
         name, time.monotonic() - started, read_total, inserted_total, read_total - inserted_total,

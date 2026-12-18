@@ -120,8 +120,11 @@ def run():
                 f"{MIN_EXPECTED_ROWS}); the download may be incomplete."
             )
 
-    logger.info("Finished upserting %d rows into %s.%s (existing table grows/updates, not replaced)", total_rows, SCHEMA, TABLE_NAME)
-
-
+    logger.info(
+        "Finished upserting %d rows into %s.%s (existing table grows/updates, not replaced)",
+        total_rows,
+        SCHEMA,
+        TABLE_NAME,
+    )
 if __name__ == "__main__":
     run()
