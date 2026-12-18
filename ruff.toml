@@ -1,0 +1,6 @@
+line-length = 100
+target-version = "py311"
+
+[lint]
+# E/W = pycodestyle, F = pyflakes, I = import sorting
+select = ["E", "F", "W", "I"]

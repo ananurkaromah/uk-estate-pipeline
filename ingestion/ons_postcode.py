@@ -65,7 +65,8 @@ def _read_region_lookup(archive: zipfile.ZipFile) -> pd.DataFrame:
     ]
     if not candidates:
         raise ValueError(
-            "Region lookup file not found in the NSPL zip; regions would fall back to raw ONS codes."
+            "Region lookup file not found in the NSPL zip; "
+            "regions would fall back to raw ONS codes."
         )
     with archive.open(candidates[0]) as f:
         lookup_df = pd.read_csv(f, encoding="utf-8-sig")
@@ -74,7 +75,8 @@ def _read_region_lookup(archive: zipfile.ZipFile) -> pd.DataFrame:
     name_col = next((c for c in lookup_df.columns if c.upper().endswith("NM")), None)
     if not (code_col and name_col):
         raise ValueError(
-            f"Could not detect code/name columns in the region lookup file: {lookup_df.columns.tolist()}"
+            "Could not detect code/name columns in the region lookup file: "
+            f"{lookup_df.columns.tolist()}"
         )
     return lookup_df[[code_col, name_col]].rename(
         columns={code_col: "region_code", name_col: "region_name"}

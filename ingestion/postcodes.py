@@ -76,7 +76,11 @@ def run():
 
     postcodes = pd.read_sql(MISSING_FROM_ONS_SQL, engine)["postcode"].tolist()
     total_batches = (len(postcodes) + BATCH_SIZE - 1) // BATCH_SIZE
-    logger.info("%d postcodes are missing from ONS; looking them up in %d batches", len(postcodes), total_batches)
+    logger.info(
+        "%d postcodes are missing from ONS; looking them up in %d batches",
+        len(postcodes),
+        total_batches,
+    )
 
     session = _build_session()
     all_rows = []
@@ -97,10 +101,18 @@ def run():
                 })
 
         if batch_num % LOG_EVERY == 0 or batch_num == total_batches:
-            logger.info("Processed batch %d/%d (%d resolved so far)", batch_num, total_batches, len(all_rows))
+            logger.info(
+                "Processed batch %d/%d (%d resolved so far)",
+                batch_num,
+                total_batches,
+                len(all_rows),
+            )
 
     if postcodes and not all_rows:
-        logger.warning("None of the %d looked-up postcodes were resolved by postcodes.io", len(postcodes))
+        logger.warning(
+            "None of the %d looked-up postcodes were resolved by postcodes.io",
+            len(postcodes),
+        )
 
     with engine.begin() as conn:
         conn.exec_driver_sql(f"TRUNCATE TABLE {SCHEMA}.{TABLE_NAME}")
@@ -109,8 +121,13 @@ def run():
                 TABLE_NAME, conn, schema=SCHEMA, if_exists="append", index=False, chunksize=10_000
             )
 
-    logger.info("Finished: resolved %d/%d postcodes into %s.%s", len(all_rows), len(postcodes), SCHEMA, TABLE_NAME)
-
+    logger.info(
+        "Finished: resolved %d/%d postcodes into %s.%s",
+        len(all_rows),
+        len(postcodes),
+        SCHEMA,
+        TABLE_NAME,
+    )
 
 if __name__ == "__main__":
     run()
