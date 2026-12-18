@@ -32,7 +32,7 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Install ruff and the pinned dbt versions
-        run: pip install ruff $(grep '^dbt-' requirements.txt)
+        run: pip install ruff==0.17.0 $(grep '^dbt-' requirements.txt)
 
       - name: Lint Python
         run: ruff check ingestion airflow
